@@ -1,8 +1,8 @@
 {
   "name": "nanquim-theme",
   "displayName": "Nanquim Theme",
-  "description": "Dark charcoal theme with a sea-green accent, inspired by Vira Carbon. Includes Nanquim Black (pure black background). Companion of nanquim.nvim.",
-  "version": "1.2.0",
+  "description": "Dark charcoal theme with a sea-green accent, inspired by Vira Carbon. Includes Nanquim Black and ten tinted dark variants (Midnight, Ocean, Forest, Moss, Mocha, Rose, Plum, Dusk, Slate, Graphite). Companion of nanquim.nvim.",
+  "version": "1.3.0",
   "publisher": "nanquim",
   "license": "MIT",
   "icon": "icon.png",
@@ -34,6 +34,56 @@
         "label": "Nanquim Black",
         "uiTheme": "vs-dark",
         "path": "./themes/nanquim-black-color-theme.json"
+      },
+      {
+        "label": "Nanquim Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-midnight-color-theme.json"
+      },
+      {
+        "label": "Nanquim Ocean",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ocean-color-theme.json"
+      },
+      {
+        "label": "Nanquim Forest",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-forest-color-theme.json"
+      },
+      {
+        "label": "Nanquim Moss",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-moss-color-theme.json"
+      },
+      {
+        "label": "Nanquim Mocha",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-mocha-color-theme.json"
+      },
+      {
+        "label": "Nanquim Rose",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-rose-color-theme.json"
+      },
+      {
+        "label": "Nanquim Plum",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-plum-color-theme.json"
+      },
+      {
+        "label": "Nanquim Dusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-dusk-color-theme.json"
+      },
+      {
+        "label": "Nanquim Slate",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-slate-color-theme.json"
+      },
+      {
+        "label": "Nanquim Graphite",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-graphite-color-theme.json"
       }
     ]
   }

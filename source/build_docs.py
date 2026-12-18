@@ -125,6 +125,19 @@ if "black" in V:
     out += ["", "In Black, `bg_dim` is *lighter* than the background: with `dim_inactive = true`, "
             "unfocused windows turn charcoal (`#0A0A0A`) while the focused one stays black.", ""]
 
+TINTED = {k: v for k, v in V.items() if k != "black"}
+if TINTED:
+    out += ["## Tinted variants (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)", "",
+            "Each one tints the background layers with a single hue and swaps the UI accent (`teal`, plus "
+            "`bright_cyan` for hovers) for a color that matches it. `fg_3` (comments) is tinted too and kept at "
+            "3.2:1 or more against `bg`. Syntax colors and roles are the same as the default theme.", "",
+            "| Variant | `bg` | `bg_1` | `bg_4` (selection) | Accent | Comments | Contrast of comments |",
+            "|---|---|---|---|---|---|---|"]
+    for name, o in TINTED.items():
+        out.append(f"| {name.capitalize()} | `{o['bg']}` | `{o['bg_1']}` | `{o['bg_4']}` | `{o.get('teal', C['teal'])}` "
+                   f"| `{o.get('fg_3', C['fg_3'])}` | {contrast(o.get('fg_3', C['fg_3']), o['bg']):.1f}:1 |")
+    out.append("")
+
 for target in sys.argv[1:]:
     Path(target).write_text("\n".join(out))
 print("OK", sys.argv[1:])

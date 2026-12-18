@@ -45,7 +45,7 @@ for group in ("diagnostic", "git", "ui"):
     for k, v in R[group].items():
         lines.append(f'    {k} = "{v}",')
     lines.append("  },")
-lines += ["}", "", "-- Variants: override only the background layers. Accents and roles stay the same.", "M.variants = {"]
+lines += ["}", "", "-- Variants: override the background layers (and, for tinted variants, the accent and comment color). Roles stay the same.", "M.variants = {"]
 for vname, over in P.get("variants", {}).items():
     lines.append(f"  {vname} = {{")
     for k, v in over.items():

@@ -135,3 +135,20 @@ Available in both editors. Same palette and same roles; only the background laye
 | `line_nr` | `#3A3D42` | `#34373C` |  |
 
 In Black, `bg_dim` is *lighter* than the background: with `dim_inactive = true`, unfocused windows turn charcoal (`#0A0A0A`) while the focused one stays black.
+
+## Tinted variants (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)
+
+Each one tints the background layers with a single hue and swaps the UI accent (`teal`, plus `bright_cyan` for hovers) for a color that matches it. `fg_3` (comments) is tinted too and kept at 3.2:1 or more against `bg`. Syntax colors and roles are the same as the default theme.
+
+| Variant | `bg` | `bg_1` | `bg_4` (selection) | Accent | Comments | Contrast of comments |
+|---|---|---|---|---|---|---|
+| Midnight | `#090C11` | `#0E131C` | `#212B40` | `#7FB4CA` | `#5C6475` | 3.3:1 |
+| Ocean | `#070E11` | `#0C181C` | `#1C3942` | `#6FC2C6` | `#55676D` | 3.3:1 |
+| Forest | `#090F0C` | `#101914` | `#253A2F` | `#8FC2A2` | `#536A5E` | 3.3:1 |
+| Moss | `#0E0F0A` | `#171811` | `#343927` | `#B5C27A` | `#646A53` | 3.4:1 |
+| Mocha | `#100D0A` | `#191511` | `#3A3027` | `#D8A657` | `#6F6358` | 3.3:1 |
+| Rose | `#0F0A0B` | `#191113` | `#3A262B` | `#D6909F` | `#755C62` | 3.2:1 |
+| Plum | `#0D0A0F` | `#161019` | `#33253A` | `#B49CD6` | `#6D5C75` | 3.2:1 |
+| Dusk | `#0A0A12` | `#10101C` | `#24243F` | `#9AA5E6` | `#60607B` | 3.2:1 |
+| Slate | `#14161A` | `#1B1E23` | `#323942` | `#8EB3CF` | `#606B7B` | 3.4:1 |
+| Graphite | `#191919` | `#212121` | `#3D3D3D` | `#80CBC4` | `#6E6E6E` | 3.4:1 |
