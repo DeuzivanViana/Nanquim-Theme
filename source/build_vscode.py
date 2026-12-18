@@ -711,44 +711,50 @@ def build():
         rule("Deprecated", ["invalid.deprecated"], {"foreground": C["fg_2"], "fontStyle": "strikethrough"}),
     ]
 
+    def rc(role):
+        return C[R["syntax"][role][0]]
+
+    def rci(role):
+        return {"foreground": rc(role), "italic": True}
+
     semantic = {
-        "namespace": C["red"],
-        "module": C["red"],
-        "class": C["yellow"],
-        "class.defaultLibrary": C["yellow"],
-        "struct": C["yellow"],
-        "interface": C["yellow"],
-        "enum": C["yellow"],
-        "type": C["yellow"],
-        "type.defaultLibrary": C["yellow"],
-        "typeParameter": C["orange"],
-        "builtinType": C["yellow"],
-        "function": C["blue"],
-        "function.defaultLibrary": C["blue"],
-        "method": C["blue"],
-        "method.defaultLibrary": C["blue"],
-        "macro": {"foreground": C["purple"], "italic": True},
-        "decorator": {"foreground": C["purple"], "italic": True},
-        "variable": C["fg"],
-        "variable.defaultLibrary": C["fg"],
-        "variable.readonly": C["fg"],
-        "variable.constant": C["fg"],
-        "parameter": {"foreground": C["fg"], "italic": True},
-        "selfParameter": {"foreground": C["steel"], "italic": True},
-        "selfKeyword": {"foreground": C["steel"], "italic": True},
-        "property": C["red"],
-        "property.readonly": C["steel"],
-        "enumMember": C["steel"],
-        "event": C["orange"],
-        "label": C["cyan"],
-        "keyword": C["cyan"],
-        "string": C["green"],
-        "number": C["orange"],
-        "boolean": C["pink"],
-        "regexp": C["pink"],
-        "operator": C["cyan"],
-        "comment": {"foreground": C["fg_3"], "italic": True},
-        "lifetime": C["orange"],
+        "namespace": rc("module"),
+        "module": rc("module"),
+        "class": rc("type"),
+        "class.defaultLibrary": rc("type"),
+        "struct": rc("type"),
+        "interface": rc("type"),
+        "enum": rc("type"),
+        "type": rc("type"),
+        "type.defaultLibrary": rc("type"),
+        "typeParameter": rc("type_param"),
+        "builtinType": rc("type"),
+        "function": rc("function"),
+        "function.defaultLibrary": rc("function"),
+        "method": rc("function"),
+        "method.defaultLibrary": rc("function"),
+        "macro": rci("decorator"),
+        "decorator": rci("decorator"),
+        "variable": rc("variable"),
+        "variable.defaultLibrary": rc("variable"),
+        "variable.readonly": rc("variable"),
+        "variable.constant": rc("variable"),
+        "parameter": rci("parameter"),
+        "selfParameter": rci("self"),
+        "selfKeyword": rci("self"),
+        "property": rc("property"),
+        "property.readonly": rc("readonly"),
+        "enumMember": rc("enum_member"),
+        "event": rc("number"),
+        "label": rc("keyword"),
+        "keyword": rc("keyword"),
+        "string": rc("string"),
+        "number": rc("number"),
+        "boolean": rc("boolean"),
+        "regexp": rc("regex"),
+        "operator": rc("operator"),
+        "comment": rci("comment"),
+        "lifetime": rc("number"),
         "*.deprecated": {"strikethrough": True},
     }
 
@@ -763,14 +769,47 @@ def build():
     }
 
 
+def label(variant):
+    """Display name of a variant: variant_meta.<name>.label, else the capitalized key."""
+    meta = P.get("variant_meta", {}).get(variant, {})
+    return meta.get("label", variant.capitalize())
+
+
+def plain(theme):
+    """Drop every italic from code (tokens and semantic tokens); bold and underline stay.
+    Markdown *italic* text keeps its italic, since there it is the content itself."""
+    for t in theme["tokenColors"]:
+        st = t["settings"].get("fontStyle")
+        if st is not None and "italic" in st and "markup.italic" not in json.dumps(t["scope"]):
+            rest = " ".join(w for w in st.split() if w != "italic")
+            t["settings"]["fontStyle"] = rest
+    for v in theme["semanticTokenColors"].values():
+        if isinstance(v, dict) and v.get("italic"):
+            v["italic"] = False
+    return theme
+
+
 BASE = dict(C)
+BASE_R = json.loads(json.dumps(R))
 (OUT / "themes").mkdir(parents=True, exist_ok=True)
 for variant, over in [("default", {})] + list(P.get("variants", {}).items()):
     C.clear()
     C.update({**BASE, **over})
+    meta = P.get("variant_meta", {}).get(variant, {})
+    R.clear()
+    R.update(json.loads(json.dumps(BASE_R)))
+    if "role_set" in meta:
+        for group, roles in P["role_sets"][meta["role_set"]].items():
+            R[group].update(roles)
     suffix = "" if variant == "default" else f"-{variant}"
-    THEME_NAME = P["name"] + ("" if variant == "default" else f" {variant.capitalize()}")
+    THEME_NAME = P["name"] + ("" if variant == "default" else f" {label(variant)}")
     theme = build()
+    if meta.get("plain"):
+        plain(theme)
+    for i, col in enumerate(meta.get("brackets", []), 1):
+        theme["colors"][f"editorBracketHighlight.foreground{i}"] = C[col]
+        theme["colors"][f"editorBracketHighlight.foreground{i + 3}"] = C[col]
+        theme["colors"][f"editorBracketPairGuide.activeBackground{i}"] = a(col, 0.5)
     f = OUT / "themes" / f"nanquim{suffix}-color-theme.json"
     f.write_text(json.dumps(theme, indent=2, ensure_ascii=False) + "\n")
     print(f"OK: {THEME_NAME}: {len(theme['colors'])} UI colors, {len(theme['tokenColors'])} token rules, "

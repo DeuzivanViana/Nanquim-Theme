@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- IR family: ten variants inspired by IR Black (pure black, cream text, no italics), with the original's
+  balance and new hues: **IR Seafoam**, **IR Dune**, **IR Lagoon**, **IR Peach**, **IR Blossom**, **IR Olive**,
+  **IR Salmon**, **IR Sand**, **IR Amber** and **IR Frost**.
+- palette.json: `variant_meta` (label, role set, `plain` for no italics, bracket colors) and `role_sets`.
+
 ## 1.4.0
 
 - Ten black-background palettes with their own syntax colors: **Onyx**, **Aurora**, **Glacier**, **Jade** and

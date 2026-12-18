@@ -623,6 +623,606 @@
       "bright_blue": "#A0CBF4",
       "bright_purple": "#F4ACAC",
       "gold": "#FFAE94"
+    },
+    "ir-seafoam": {
+      "ir_keyword": "#BDBFFA",
+      "ir_statement": "#8E8EC7",
+      "ir_ident": "#E1BDE9",
+      "ir_func": "#E5DDA9",
+      "ir_type": "#EFFFED",
+      "ir_string": "#00FFC2",
+      "ir_number": "#FF8AAB",
+      "ir_const": "#81CEBE",
+      "ir_special": "#C89A4F",
+      "ir_delim": "#4297BC",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#3A2649",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#BDBFFA",
+      "bright_cyan": "#D3D5FE",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-dune": {
+      "ir_keyword": "#82D5DD",
+      "ir_statement": "#4CA4AD",
+      "ir_ident": "#A2D3F6",
+      "ir_func": "#FFCECC",
+      "ir_type": "#FEF8F4",
+      "ir_string": "#FEC200",
+      "ir_number": "#AAAAFF",
+      "ir_const": "#C8BE82",
+      "ir_special": "#D986A2",
+      "ir_delim": "#5E9D6B",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#00364A",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#82D5DD",
+      "bright_cyan": "#95E9F1",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-lagoon": {
+      "ir_keyword": "#DBB6E6",
+      "ir_statement": "#AA85B4",
+      "ir_ident": "#F1BACE",
+      "ir_func": "#C9E6BB",
+      "ir_type": "#EBFFF9",
+      "ir_string": "#00EAFE",
+      "ir_number": "#FF9371",
+      "ir_const": "#82C9DB",
+      "ir_special": "#A3AA5D",
+      "ir_delim": "#708BC5",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#472238",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#DBB6E6",
+      "bright_cyan": "#EFC9FA",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-peach": {
+      "ir_keyword": "#98D6B1",
+      "ir_statement": "#64A582",
+      "ir_ident": "#93DBDA",
+      "ir_func": "#F9CBED",
+      "ir_type": "#FEF8F8",
+      "ir_string": "#FF986D",
+      "ir_number": "#56C0FF",
+      "ir_const": "#E6AF8B",
+      "ir_special": "#BB8FD3",
+      "ir_delim": "#958F43",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#003A34",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#98D6B1",
+      "bright_cyan": "#ABEAC4",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-blossom": {
+      "ir_keyword": "#EEB1CA",
+      "ir_statement": "#BC8097",
+      "ir_ident": "#F5BCB2",
+      "ir_func": "#B1EAD5",
+      "ir_type": "#F1FCFE",
+      "ir_string": "#5FC2FF",
+      "ir_number": "#FD9B00",
+      "ir_const": "#97C1EC",
+      "ir_special": "#75B57F",
+      "ir_delim": "#947FBC",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#4C2123",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#EEB1CA",
+      "bright_cyan": "#FEC6DD",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-olive": {
+      "ir_keyword": "#C5CB91",
+      "ir_statement": "#939A60",
+      "ir_ident": "#ADD9B5",
+      "ir_func": "#DAD6FF",
+      "ir_type": "#FFF7FD",
+      "ir_string": "#FE8EB6",
+      "ir_number": "#00D8D7",
+      "ir_const": "#E8A9B2",
+      "ir_special": "#88A1E3",
+      "ir_delim": "#B57E50",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#1E3816",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#C5CB91",
+      "bright_cyan": "#D8DFA4",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-salmon": {
+      "ir_keyword": "#F4B3AA",
+      "ir_statement": "#C18278",
+      "ir_ident": "#EBC39E",
+      "ir_func": "#A9E8F0",
+      "ir_type": "#F5FAFF",
+      "ir_string": "#A0B2FE",
+      "ir_number": "#C2BB00",
+      "ir_const": "#B6B6EC",
+      "ir_special": "#4BB8A9",
+      "ir_delim": "#AF76A2",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#49260C",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#F4B3AA",
+      "bright_cyan": "#FECBC4",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-sand": {
+      "ir_keyword": "#DAC38B",
+      "ir_statement": "#A8925A",
+      "ir_ident": "#C1D4A4",
+      "ir_func": "#CCDCFE",
+      "ir_type": "#FBF8FF",
+      "ir_string": "#FE8CEB",
+      "ir_number": "#00DA9C",
+      "ir_const": "#E1A9C8",
+      "ir_special": "#68AADE",
+      "ir_delim": "#BD7765",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#303404",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#DAC38B",
+      "bright_cyan": "#EED69E",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-amber": {
+      "ir_keyword": "#E7BC8F",
+      "ir_statement": "#B58C5D",
+      "ir_ident": "#D1CF9C",
+      "ir_func": "#BFE0FE",
+      "ir_type": "#F9F9FF",
+      "ir_string": "#DB96FE",
+      "ir_number": "#3FD566",
+      "ir_const": "#D6ACD8",
+      "ir_special": "#50B1D1",
+      "ir_delim": "#BD747A",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#3B2F00",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#E7BC8F",
+      "bright_cyan": "#FBCFA2",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    },
+    "ir-frost": {
+      "ir_keyword": "#97CFE8",
+      "ir_statement": "#659DB7",
+      "ir_ident": "#B9CCF4",
+      "ir_func": "#FDD1BD",
+      "ir_type": "#FFF9EB",
+      "ir_string": "#E3ED68",
+      "ir_number": "#CF98FE",
+      "ir_const": "#B3C496",
+      "ir_special": "#D58D88",
+      "ir_delim": "#509C89",
+      "bg_dim": "#0A0A0A",
+      "bg": "#000000",
+      "bg_1": "#0E0E0E",
+      "bg_2": "#141414",
+      "bg_3": "#1C1C1C",
+      "bg_4": "#163150",
+      "border": "#1A1A1A",
+      "line_nr": "#3D3D3D",
+      "fg": "#F6F3E8",
+      "fg_1": "#CCCAC2",
+      "fg_2": "#8F8D87",
+      "fg_3": "#7C7C7C",
+      "teal": "#97CFE8",
+      "bright_cyan": "#AAE3FC",
+      "red": "#FF6C60",
+      "green": "#A8FF60",
+      "yellow": "#FFFFB6",
+      "blue": "#96CBFE",
+      "purple": "#FF73FD",
+      "cyan": "#C6C5FE",
+      "bright_red": "#FFB6B0",
+      "bright_green": "#CEFFAC",
+      "bright_yellow": "#FFFFCC",
+      "bright_blue": "#B5DCFF",
+      "bright_purple": "#FF9CFE",
+      "gold": "#FFFFFF"
+    }
+  },
+  "variant_meta": {
+    "ir-seafoam": {
+      "label": "IR Seafoam",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-dune": {
+      "label": "IR Dune",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-lagoon": {
+      "label": "IR Lagoon",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-peach": {
+      "label": "IR Peach",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-blossom": {
+      "label": "IR Blossom",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-olive": {
+      "label": "IR Olive",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-salmon": {
+      "label": "IR Salmon",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-sand": {
+      "label": "IR Sand",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-amber": {
+      "label": "IR Amber",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    },
+    "ir-frost": {
+      "label": "IR Frost",
+      "role_set": "irblack",
+      "plain": true,
+      "brackets": [
+        "ir_type",
+        "ir_ident",
+        "ir_keyword"
+      ]
+    }
+  },
+  "role_sets": {
+    "irblack": {
+      "syntax": {
+        "comment": [
+          "fg_3",
+          ""
+        ],
+        "keyword": [
+          "ir_keyword",
+          ""
+        ],
+        "control": [
+          "ir_statement",
+          ""
+        ],
+        "storage": [
+          "ir_keyword",
+          ""
+        ],
+        "operator": [
+          "fg",
+          ""
+        ],
+        "punctuation": [
+          "fg_1",
+          ""
+        ],
+        "function": [
+          "ir_func",
+          ""
+        ],
+        "type": [
+          "ir_type",
+          ""
+        ],
+        "property": [
+          "ir_ident",
+          ""
+        ],
+        "key": [
+          "ir_ident",
+          ""
+        ],
+        "tag": [
+          "ir_keyword",
+          ""
+        ],
+        "module": [
+          "ir_type",
+          ""
+        ],
+        "attribute": [
+          "ir_ident",
+          ""
+        ],
+        "decorator": [
+          "ir_special",
+          ""
+        ],
+        "string": [
+          "ir_string",
+          ""
+        ],
+        "number": [
+          "ir_number",
+          ""
+        ],
+        "type_param": [
+          "ir_type",
+          ""
+        ],
+        "boolean": [
+          "ir_const",
+          ""
+        ],
+        "constant": [
+          "ir_const",
+          ""
+        ],
+        "regex": [
+          "ir_special",
+          ""
+        ],
+        "escape": [
+          "ir_delim",
+          ""
+        ],
+        "self": [
+          "ir_ident",
+          ""
+        ],
+        "enum_member": [
+          "ir_const",
+          ""
+        ],
+        "readonly": [
+          "ir_ident",
+          ""
+        ],
+        "variable": [
+          "fg",
+          ""
+        ],
+        "parameter": [
+          "fg",
+          ""
+        ],
+        "heading": [
+          "ir_keyword",
+          "bold"
+        ],
+        "link": [
+          "ir_keyword",
+          "underline"
+        ]
+      }
     }
   }
 }

@@ -169,3 +169,30 @@ Pure black (`#000000`) or near-black backgrounds, each with its own syntax palet
 | Ember | `#0A0908` | `#F0A35E` | `#E8875E` | `#F0C47C` | `#D9806A` | `#E4AB8C` | `#F2D58C` | `#BCC67C` | `#F59D6E` | `#E57A7E` | `#72625A` (3.4:1) |
 | Velvet | `#0B0708` | `#E0B470` | `#D98C9C` | `#E8C992` | `#BC86B4` | `#E2A292` | `#EFD7A2` | `#B9CA92` | `#F0A17A` | `#E37E90` | `#785E63` (3.4:1) |
 | Coral | `#080A0A` | `#FF9E80` | `#5EC8C0` | `#80B9F0` | `#F08C8C` | `#F2AA92` | `#F0D07C` | `#A2D892` | `#FFA080` | `#F49AC2` | `#55696D` (3.4:1) |
+
+## IR family (VS Code: Nanquim IR <Name> · Neovim: nanquim-ir-<name>)
+
+Inspired by the vim colorscheme IR Black: pure black background, cream text (`#F6F3E8`), gray comments and **no italics anywhere**. Each variant keeps IR Black's lightness and saturation for every role and rotates the hues (in OKLCH), so the balance stays the same and only the colors change. Strings are kept vivid, as in the original. Terminal and state colors (errors, git) are IR Black's own in all of them.
+
+These variants also change which color each role uses (`role_sets.irblack` in palette.json):
+
+| Role | Palette key | | Role | Palette key |
+|---|---|---|---|---|
+| keyword, storage, tag | `ir_keyword` | | if/return/for | `ir_statement` |
+| function | `ir_func` | | type, module | `ir_type` |
+| property, self, attribute | `ir_ident` | | string | `ir_string` |
+| number | `ir_number` | | constant, boolean | `ir_const` |
+| decorator, regex | `ir_special` | | escape | `ir_delim` |
+
+| Variant | keyword | statement | function | type | property | string | number | constant |
+|---|---|---|---|---|---|---|---|---|
+| IR Seafoam | `#BDBFFA` | `#8E8EC7` | `#E5DDA9` | `#EFFFED` | `#E1BDE9` | `#00FFC2` | `#FF8AAB` | `#81CEBE` |
+| IR Dune | `#82D5DD` | `#4CA4AD` | `#FFCECC` | `#FEF8F4` | `#A2D3F6` | `#FEC200` | `#AAAAFF` | `#C8BE82` |
+| IR Lagoon | `#DBB6E6` | `#AA85B4` | `#C9E6BB` | `#EBFFF9` | `#F1BACE` | `#00EAFE` | `#FF9371` | `#82C9DB` |
+| IR Peach | `#98D6B1` | `#64A582` | `#F9CBED` | `#FEF8F8` | `#93DBDA` | `#FF986D` | `#56C0FF` | `#E6AF8B` |
+| IR Blossom | `#EEB1CA` | `#BC8097` | `#B1EAD5` | `#F1FCFE` | `#F5BCB2` | `#5FC2FF` | `#FD9B00` | `#97C1EC` |
+| IR Olive | `#C5CB91` | `#939A60` | `#DAD6FF` | `#FFF7FD` | `#ADD9B5` | `#FE8EB6` | `#00D8D7` | `#E8A9B2` |
+| IR Salmon | `#F4B3AA` | `#C18278` | `#A9E8F0` | `#F5FAFF` | `#EBC39E` | `#A0B2FE` | `#C2BB00` | `#B6B6EC` |
+| IR Sand | `#DAC38B` | `#A8925A` | `#CCDCFE` | `#FBF8FF` | `#C1D4A4` | `#FE8CEB` | `#00DA9C` | `#E1A9C8` |
+| IR Amber | `#E7BC8F` | `#B58C5D` | `#BFE0FE` | `#F9F9FF` | `#D1CF9C` | `#DB96FE` | `#3FD566` | `#D6ACD8` |
+| IR Frost | `#97CFE8` | `#659DB7` | `#FDD1BD` | `#FFF9EB` | `#B9CCF4` | `#E3ED68` | `#CF98FE` | `#B3C496` |

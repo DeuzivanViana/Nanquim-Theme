@@ -40,6 +40,24 @@ the same in both editors.
 
 ![Black palettes in VS Code](preview-black-palettes.png)
 
+**IR family**: inspired by IR Black. Pure black, cream text, gray comments, **no italics**. Same balance as
+the original; only the hues change.
+
+| Theme | Keywords | Strings |
+|---|---|---|
+| **Nanquim IR Seafoam** | lavender | aqua |
+| **Nanquim IR Dune** | cyan | gold |
+| **Nanquim IR Lagoon** | lilac | cyan |
+| **Nanquim IR Peach** | mint | peach |
+| **Nanquim IR Blossom** | pink | sky blue |
+| **Nanquim IR Olive** | olive | pink |
+| **Nanquim IR Salmon** | salmon | periwinkle |
+| **Nanquim IR Sand** | sand | orchid |
+| **Nanquim IR Amber** | amber | lilac |
+| **Nanquim IR Frost** | sky blue | lime |
+
+![IR family in VS Code](preview-ir-variants.png)
+
 The first twelve share the same syntax colors. Black only changes the backgrounds; the tinted variants also change the UI
 accent and the comment color to match their hue. See `PALETTE.md` for the exact values.
 
@@ -50,7 +68,7 @@ accent and the comment color to match their hue. See `PALETTE.md` for the exact 
 **From the .vsix (easiest)**
 
 ```bash
-code --install-extension nanquim-theme-1.4.0.vsix
+code --install-extension nanquim-theme-1.5.0.vsix
 ```
 
 Or in VS Code: `Extensions` → `...` → **Install from VSIX...**
@@ -121,7 +139,8 @@ Each variant in `M.variants` is a set of palette keys that replace the base ones
 variants replace backgrounds (and accent and comments); the black palettes (Onyx, Aurora, Sakura...) also
 replace the syntax colors (`cyan`, `blue`, `purple`, `red`, `yellow`, `green`, `orange`, `pink`, `steel`).
 To get those in Neovim, the `nanquim.nvim` plugin has to merge the variant over the whole palette, not only
-the background keys.
+the background keys. The IR variants (names start with `ir-`, e.g. `--only ir-frost`) also change roles and turn
+italics off; that is written to `M.variant_meta` in `palette.lua`, which the plugin has to read too.
 
 For one-off tweaks without touching the theme, use `workbench.colorCustomizations` and
 `editor.tokenColorCustomizations` scoped to the theme, e.g. `"[Nanquim]": { ... }`, in settings.json.

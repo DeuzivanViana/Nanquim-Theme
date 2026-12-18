@@ -126,7 +126,9 @@ if "black" in V:
             "unfocused windows turn charcoal (`#0A0A0A`) while the focused one stays black.", ""]
 
 TINTED = {k: v for k, v in V.items() if k != "black" and "blue" not in v}
-PALETTES = {k: v for k, v in V.items() if "blue" in v}
+META = P.get("variant_meta", {})
+PALETTES = {k: v for k, v in V.items() if "blue" in v and k not in META}
+IRS = {k: v for k, v in V.items() if META.get(k, {}).get("role_set") == "irblack"}
 if TINTED:
     out += ["## Tinted variants (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)", "",
             "Each one tints the background layers with a single hue and swaps the UI accent (`teal`, plus "
@@ -151,6 +153,27 @@ if PALETTES:
         cells = " | ".join(f"`{o[k]}`" for k in ("cyan", "blue", "purple", "red", "yellow", "green", "orange", "pink"))
         out.append(f"| {name.capitalize()} | `{o['bg']}` | `{o['teal']}` | {cells} | "
                    f"`{o['fg_3']}` ({contrast(o['fg_3'], o['bg']):.1f}:1) |")
+    out.append("")
+
+if IRS:
+    out += ["## IR family (VS Code: Nanquim IR <Name> · Neovim: nanquim-ir-<name>)", "",
+            "Inspired by the vim colorscheme IR Black: pure black background, cream text (`#F6F3E8`), gray comments "
+            "and **no italics anywhere**. Each variant keeps IR Black's lightness and saturation for every role and "
+            "rotates the hues (in OKLCH), so the balance stays the same and only the colors change. Strings are kept "
+            "vivid, as in the original. Terminal and state colors (errors, git) are IR Black's own in all of them.", "",
+            "These variants also change which color each role uses (`role_sets.irblack` in palette.json):", "",
+            "| Role | Palette key | | Role | Palette key |", "|---|---|---|---|---|",
+            "| keyword, storage, tag | `ir_keyword` | | if/return/for | `ir_statement` |",
+            "| function | `ir_func` | | type, module | `ir_type` |",
+            "| property, self, attribute | `ir_ident` | | string | `ir_string` |",
+            "| number | `ir_number` | | constant, boolean | `ir_const` |",
+            "| decorator, regex | `ir_special` | | escape | `ir_delim` |", "",
+            "| Variant | keyword | statement | function | type | property | string | number | constant |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for name, o in IRS.items():
+        cells = " | ".join(f"`{o[k]}`" for k in ("ir_keyword", "ir_statement", "ir_func", "ir_type", "ir_ident",
+                                                   "ir_string", "ir_number", "ir_const"))
+        out.append(f"| {META[name].get('label', name)} | {cells} |")
     out.append("")
 
 for target in sys.argv[1:]:

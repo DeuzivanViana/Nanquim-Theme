@@ -39,7 +39,7 @@ LUA_RESERVED = {"and", "break", "do", "else", "elseif", "end", "false", "for", "
 
 def key(k):
     """Lua table key; reserved words (e.g. `function`) must be written as ["function"]."""
-    return f'["{k}"]' if k in LUA_RESERVED else k
+    return f'["{k}"]' if k in LUA_RESERVED or not k.replace("_", "a").isalnum() else k
 
 
 # ---------------------------------------------------------------- palette.lua
@@ -64,9 +64,25 @@ for group in ("diagnostic", "git", "ui"):
     lines.append("  },")
 lines += ["}", "", "-- Variants: override the background layers (and, for tinted variants, the accent and comment color). Roles stay the same.", "M.variants = {"]
 for vname, over in P.get("variants", {}).items():
-    lines.append(f"  {vname} = {{")
+    lines.append(f"  {key(vname)} = {{")
     for k, v in over.items():
         lines.append(f'    {k} = "{v}",')
+    lines.append("  },")
+lines += ["}", ""]
+
+# Variants that also change roles (e.g. the IR family): which role points to which color, and whether italics are off.
+META = {k: m for k, m in P.get("variant_meta", {}).items() if k in P.get("variants", {})}
+lines += ["-- Per-variant role overrides and options. A variant listed here uses these syntax roles instead of",
+          "-- M.roles.syntax, and `plain = true` means no italics anywhere.", "M.variant_meta = {"]
+for vname, m in META.items():
+    lines.append(f"  {key(vname)} = {{")
+    lines.append(f'    label = "{m.get("label", vname.capitalize())}",')
+    lines.append(f"    plain = {'true' if m.get('plain') else 'false'},")
+    if "role_set" in m:
+        lines.append("    syntax = {")
+        for r, (col, style) in P["role_sets"][m["role_set"]]["syntax"].items():
+            lines.append(f'      {key(r)} = {{ color = "{col}", style = "{style}" }},')
+        lines.append("    },")
     lines.append("  },")
 lines += ["}", "", "return M", ""]
 

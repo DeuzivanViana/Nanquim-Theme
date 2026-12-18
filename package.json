@@ -1,8 +1,8 @@
 {
   "name": "nanquim-theme",
   "displayName": "Nanquim Theme",
-  "description": "Dark charcoal theme with a sea-green accent, inspired by Vira Carbon. 22 dark themes: Nanquim, Nanquim Black, ten tinted variants and ten black-background palettes with their own syntax colors. Companion of nanquim.nvim.",
-  "version": "1.4.0",
+  "description": "Dark charcoal theme with a sea-green accent, inspired by Vira Carbon. 32 dark themes: Nanquim, Nanquim Black, ten tinted variants, ten black-background palettes and ten IR Black-style variants. Companion of nanquim.nvim.",
+  "version": "1.5.0",
   "publisher": "nanquim",
   "license": "MIT",
   "icon": "icon.png",
@@ -134,6 +134,56 @@
         "label": "Nanquim Coral",
         "uiTheme": "vs-dark",
         "path": "./themes/nanquim-coral-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Seafoam",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-seafoam-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Dune",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-dune-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Lagoon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-lagoon-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Peach",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-peach-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Blossom",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-blossom-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Olive",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-olive-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Salmon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-salmon-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Sand",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-sand-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Amber",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-amber-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Frost",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-frost-color-theme.json"
       }
     ]
   }
