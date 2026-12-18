@@ -1,19 +1,36 @@
 #!/usr/bin/env python3
 """Build the Neovim palette (lua/nanquim/palette.lua) and the terminal extras from palette.json.
 
-Usage: python3 build_nvim.py <nanquim.nvim-folder>
+Usage: python3 build_nvim.py <nanquim.nvim-folder> [--only <variant>[,<variant>...]]
 Writes <folder>/lua/nanquim/palette.lua and <folder>/extras/* (default and every variant).
+With --only, palette.lua keeps just the listed variants and extras are written only for them
+(use "default" for the base Nanquim palette). Run with --list to print the variant names.
 """
 import json
 import sys
 from pathlib import Path
 
 SRC = Path(__file__).parent
-if len(sys.argv) != 2:
-    sys.exit("Usage: python3 build_nvim.py <nanquim.nvim-folder>")
-OUT = Path(sys.argv[1])
-
 P = json.loads((SRC / "palette.json").read_text())
+if sys.argv[1:] == ["--list"]:
+    print("\n".join(["default"] + list(P.get("variants", {}))))
+    sys.exit()
+args = sys.argv[1:]
+ONLY = None
+if "--only" in args:
+    i = args.index("--only")
+    if i + 1 >= len(args):
+        sys.exit("--only needs a variant name (see --list)")
+    ONLY = [v.strip().lower() for v in args[i + 1].split(",") if v.strip()]
+    del args[i:i + 2]
+    unknown = [v for v in ONLY if v != "default" and v not in P.get("variants", {})]
+    if unknown:
+        sys.exit(f"Unknown variant(s): {', '.join(unknown)}. Run with --list to see the names.")
+    P["variants"] = {k: v for k, v in P.get("variants", {}).items() if k in ONLY}
+if len(args) != 1:
+    sys.exit("Usage: python3 build_nvim.py <nanquim.nvim-folder> [--only <variant>[,<variant>...]]")
+OUT = Path(args[0])
+
 C, R = P["colors"], P["roles"]
 
 LUA_RESERVED = {"and", "break", "do", "else", "elseif", "end", "false", "for", "function", "goto", "if", "in",
@@ -128,7 +145,8 @@ def extras(C, suffix=""):
     target("windows-terminal", ".json").write_text(json.dumps(win, indent=2) + "\n")
 
 
-extras(C)
+if ONLY is None or "default" in ONLY:
+    extras(C)
 for vname, over in P.get("variants", {}).items():
     extras({**C, **over}, vname)
 

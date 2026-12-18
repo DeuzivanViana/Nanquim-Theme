@@ -100,5 +100,28 @@ python3 source/build_docs.py PALETTE.md              # rebuild PALETTE.md
 python3 source/build_nvim.py path/to/nanquim.nvim    # optional: rebuild the Neovim palette and terminal extras
 ```
 
+### Exporting one theme to Neovim (or a terminal)
+
+`build_nvim.py` writes every variant by default. To export only the ones you want, pass `--only` with the
+variant names (lowercase, comma-separated; `default` is the base Nanquim):
+
+```sh
+python3 source/build_nvim.py --list                                  # print every variant name
+python3 source/build_nvim.py path/to/nanquim.nvim --only sakura      # just Sakura
+python3 source/build_nvim.py path/to/nanquim.nvim --only default,onyx,coral
+```
+
+This writes:
+
+- `lua/nanquim/palette.lua`: the base palette plus only the selected variants in `M.variants`.
+- `extras/<terminal>/nanquim-<variant>.*`: color files for kitty, alacritty, ghostty, wezterm and Windows
+  Terminal, only for the selected variants. Each file says in its first lines how to include it.
+
+Each variant in `M.variants` is a set of palette keys that replace the base ones. Black and the tinted
+variants replace backgrounds (and accent and comments); the black palettes (Onyx, Aurora, Sakura...) also
+replace the syntax colors (`cyan`, `blue`, `purple`, `red`, `yellow`, `green`, `orange`, `pink`, `steel`).
+To get those in Neovim, the `nanquim.nvim` plugin has to merge the variant over the whole palette, not only
+the background keys.
+
 For one-off tweaks without touching the theme, use `workbench.colorCustomizations` and
 `editor.tokenColorCustomizations` scoped to the theme, e.g. `"[Nanquim]": { ... }`, in settings.json.
