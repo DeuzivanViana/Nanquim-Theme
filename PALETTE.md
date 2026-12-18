@@ -135,3 +135,64 @@ Available in both editors. Same palette and same roles; only the background laye
 | `line_nr` | `#3A3D42` | `#34373C` |  |
 
 In Black, `bg_dim` is *lighter* than the background: with `dim_inactive = true`, unfocused windows turn charcoal (`#0A0A0A`) while the focused one stays black.
+
+## Tinted variants (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)
+
+Each one tints the background layers with a single hue and swaps the UI accent (`teal`, plus `bright_cyan` for hovers) for a color that matches it. `fg_3` (comments) is tinted too and kept at 3.2:1 or more against `bg`. Syntax colors and roles are the same as the default theme.
+
+| Variant | `bg` | `bg_1` | `bg_4` (selection) | Accent | Comments | Contrast of comments |
+|---|---|---|---|---|---|---|
+| Midnight | `#090C11` | `#0E131C` | `#212B40` | `#7FB4CA` | `#5C6475` | 3.3:1 |
+| Ocean | `#070E11` | `#0C181C` | `#1C3942` | `#6FC2C6` | `#55676D` | 3.3:1 |
+| Forest | `#090F0C` | `#101914` | `#253A2F` | `#8FC2A2` | `#536A5E` | 3.3:1 |
+| Moss | `#0E0F0A` | `#171811` | `#343927` | `#B5C27A` | `#646A53` | 3.4:1 |
+| Mocha | `#100D0A` | `#191511` | `#3A3027` | `#D8A657` | `#6F6358` | 3.3:1 |
+| Rose | `#0F0A0B` | `#191113` | `#3A262B` | `#D6909F` | `#755C62` | 3.2:1 |
+| Plum | `#0D0A0F` | `#161019` | `#33253A` | `#B49CD6` | `#6D5C75` | 3.2:1 |
+| Dusk | `#0A0A12` | `#10101C` | `#24243F` | `#9AA5E6` | `#60607B` | 3.2:1 |
+| Slate | `#14161A` | `#1B1E23` | `#323942` | `#8EB3CF` | `#606B7B` | 3.4:1 |
+| Graphite | `#191919` | `#212121` | `#3D3D3D` | `#80CBC4` | `#6E6E6E` | 3.4:1 |
+
+## Black palettes (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)
+
+Pure black (`#000000`) or near-black backgrounds, each with its own syntax palette. The roles stay the same as the default theme (keywords use `cyan`, functions `blue`, types `yellow`, strings `green`, and so on); only the color behind each name changes. Every syntax color has 6:1 or more against `bg`, and comments 3.3:1 or more.
+
+| Variant | `bg` | Accent | keyword | function | storage | property | type | string | number | constant | Comments |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Onyx | `#000000` | `#A9B7C6` | `#8C9BB4` | `#D8CCB0` | `#A797C2` | `#C9A3A3` | `#CDBD8C` | `#9DB898` | `#D3A07E` | `#C49AB4` | `#616161` (3.4:1) |
+| Aurora | `#000000` | `#7FD8C6` | `#78C8D8` | `#8AB4F8` | `#B79CF2` | `#F0A3C0` | `#E9D48C` | `#97E0A8` | `#F5B48A` | `#E79CE0` | `#53626A` (3.3:1) |
+| Glacier | `#000000` | `#8CC8F0` | `#7DB4E6` | `#A9D6F2` | `#9AA6F0` | `#B5C6E0` | `#9FE3DC` | `#C2E2B2` | `#E9C28E` | `#D2AEEA` | `#58616F` (3.4:1) |
+| Jade | `#000000` | `#6CCBA2` | `#6CC4A0` | `#8DD3C4` | `#9DB8E8` | `#D9BA78` | `#E6D08E` | `#ADD67C` | `#E3A274` | `#D2A2DA` | `#51675E` (3.5:1) |
+| Amethyst | `#000000` | `#B894F4` | `#B18CF0` | `#8DB2F6` | `#D78DE2` | `#F0A9C8` | `#F0D192` | `#A9E0B4` | `#F5B183` | `#F28DB4` | `#6B5C75` (3.4:1) |
+| Sumi | `#090908` | `#D9805F` | `#7D90C8` | `#E2D3B4` | `#A887B8` | `#D98463` | `#D7B46B` | `#9DB78A` | `#E39C6B` | `#C97D8E` | `#69635D` (3.4:1) |
+| Sakura | `#0A0809` | `#E8A0B8` | `#E6A0B8` | `#9EC4E8` | `#C7A4E2` | `#F0B4A2` | `#E9D0A2` | `#A9D2A2` | `#F2A28E` | `#DE8FB0` | `#755C64` (3.3:1) |
+| Ember | `#0A0908` | `#F0A35E` | `#E8875E` | `#F0C47C` | `#D9806A` | `#E4AB8C` | `#F2D58C` | `#BCC67C` | `#F59D6E` | `#E57A7E` | `#72625A` (3.4:1) |
+| Velvet | `#0B0708` | `#E0B470` | `#D98C9C` | `#E8C992` | `#BC86B4` | `#E2A292` | `#EFD7A2` | `#B9CA92` | `#F0A17A` | `#E37E90` | `#785E63` (3.4:1) |
+| Coral | `#080A0A` | `#FF9E80` | `#5EC8C0` | `#80B9F0` | `#F08C8C` | `#F2AA92` | `#F0D07C` | `#A2D892` | `#FFA080` | `#F49AC2` | `#55696D` (3.4:1) |
+
+## IR family (VS Code: Nanquim IR <Name> · Neovim: nanquim-ir-<name>)
+
+Inspired by the vim colorscheme IR Black: pure black background, cream text (`#F6F3E8`), gray comments and **no italics anywhere**. Each variant keeps IR Black's lightness and saturation for every role and rotates the hues (in OKLCH), so the balance stays the same and only the colors change. Strings are kept vivid, as in the original. Terminal and state colors (errors, git) are IR Black's own in all of them.
+
+These variants also change which color each role uses (`role_sets.irblack` in palette.json):
+
+| Role | Palette key | | Role | Palette key |
+|---|---|---|---|---|
+| keyword, storage, tag | `ir_keyword` | | if/return/for | `ir_statement` |
+| function | `ir_func` | | type, module | `ir_type` |
+| property, self, attribute | `ir_ident` | | string | `ir_string` |
+| number | `ir_number` | | constant, boolean | `ir_const` |
+| decorator, regex | `ir_special` | | escape | `ir_delim` |
+
+| Variant | keyword | statement | function | type | property | string | number | constant |
+|---|---|---|---|---|---|---|---|---|
+| IR Seafoam | `#BDBFFA` | `#8E8EC7` | `#E5DDA9` | `#EFFFED` | `#E1BDE9` | `#00FFC2` | `#FF8AAB` | `#81CEBE` |
+| IR Dune | `#82D5DD` | `#4CA4AD` | `#FFCECC` | `#FEF8F4` | `#A2D3F6` | `#FEC200` | `#AAAAFF` | `#C8BE82` |
+| IR Lagoon | `#DBB6E6` | `#AA85B4` | `#C9E6BB` | `#EBFFF9` | `#F1BACE` | `#00EAFE` | `#FF9371` | `#82C9DB` |
+| IR Peach | `#98D6B1` | `#64A582` | `#F9CBED` | `#FEF8F8` | `#93DBDA` | `#FF986D` | `#56C0FF` | `#E6AF8B` |
+| IR Blossom | `#EEB1CA` | `#BC8097` | `#B1EAD5` | `#F1FCFE` | `#F5BCB2` | `#5FC2FF` | `#FD9B00` | `#97C1EC` |
+| IR Olive | `#C5CB91` | `#939A60` | `#DAD6FF` | `#FFF7FD` | `#ADD9B5` | `#FE8EB6` | `#00D8D7` | `#E8A9B2` |
+| IR Salmon | `#F4B3AA` | `#C18278` | `#A9E8F0` | `#F5FAFF` | `#EBC39E` | `#A0B2FE` | `#C2BB00` | `#B6B6EC` |
+| IR Sand | `#DAC38B` | `#A8925A` | `#CCDCFE` | `#FBF8FF` | `#C1D4A4` | `#FE8CEB` | `#00DA9C` | `#E1A9C8` |
+| IR Amber | `#E7BC8F` | `#B58C5D` | `#BFE0FE` | `#F9F9FF` | `#D1CF9C` | `#DB96FE` | `#3FD566` | `#D6ACD8` |
+| IR Frost | `#97CFE8` | `#659DB7` | `#FDD1BD` | `#FFF9EB` | `#B9CCF4` | `#E3ED68` | `#CF98FE` | `#B3C496` |

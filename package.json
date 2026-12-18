@@ -1,8 +1,8 @@
 {
   "name": "nanquim-theme",
   "displayName": "Nanquim Theme",
-  "description": "Dark charcoal theme with a sea-green accent, inspired by Vira Carbon. Includes Nanquim Black (pure black background). Companion of nanquim.nvim.",
-  "version": "1.2.0",
+  "description": "Dark charcoal theme with a sea-green accent, inspired by Vira Carbon. 32 dark themes: Nanquim, Nanquim Black, ten tinted variants, ten black-background palettes and ten IR Black-style variants. Companion of nanquim.nvim.",
+  "version": "1.5.0",
   "publisher": "nanquim",
   "license": "MIT",
   "icon": "icon.png",
@@ -34,6 +34,156 @@
         "label": "Nanquim Black",
         "uiTheme": "vs-dark",
         "path": "./themes/nanquim-black-color-theme.json"
+      },
+      {
+        "label": "Nanquim Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-midnight-color-theme.json"
+      },
+      {
+        "label": "Nanquim Ocean",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ocean-color-theme.json"
+      },
+      {
+        "label": "Nanquim Forest",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-forest-color-theme.json"
+      },
+      {
+        "label": "Nanquim Moss",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-moss-color-theme.json"
+      },
+      {
+        "label": "Nanquim Mocha",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-mocha-color-theme.json"
+      },
+      {
+        "label": "Nanquim Rose",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-rose-color-theme.json"
+      },
+      {
+        "label": "Nanquim Plum",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-plum-color-theme.json"
+      },
+      {
+        "label": "Nanquim Dusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-dusk-color-theme.json"
+      },
+      {
+        "label": "Nanquim Slate",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-slate-color-theme.json"
+      },
+      {
+        "label": "Nanquim Graphite",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-graphite-color-theme.json"
+      },
+      {
+        "label": "Nanquim Onyx",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-onyx-color-theme.json"
+      },
+      {
+        "label": "Nanquim Aurora",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-aurora-color-theme.json"
+      },
+      {
+        "label": "Nanquim Glacier",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-glacier-color-theme.json"
+      },
+      {
+        "label": "Nanquim Jade",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-jade-color-theme.json"
+      },
+      {
+        "label": "Nanquim Amethyst",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-amethyst-color-theme.json"
+      },
+      {
+        "label": "Nanquim Sumi",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-sumi-color-theme.json"
+      },
+      {
+        "label": "Nanquim Sakura",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-sakura-color-theme.json"
+      },
+      {
+        "label": "Nanquim Ember",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ember-color-theme.json"
+      },
+      {
+        "label": "Nanquim Velvet",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-velvet-color-theme.json"
+      },
+      {
+        "label": "Nanquim Coral",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-coral-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Seafoam",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-seafoam-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Dune",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-dune-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Lagoon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-lagoon-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Peach",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-peach-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Blossom",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-blossom-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Olive",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-olive-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Salmon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-salmon-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Sand",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-sand-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Amber",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-amber-color-theme.json"
+      },
+      {
+        "label": "Nanquim IR Frost",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nanquim-ir-frost-color-theme.json"
       }
     ]
   }

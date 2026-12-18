@@ -125,6 +125,57 @@ if "black" in V:
     out += ["", "In Black, `bg_dim` is *lighter* than the background: with `dim_inactive = true`, "
             "unfocused windows turn charcoal (`#0A0A0A`) while the focused one stays black.", ""]
 
+TINTED = {k: v for k, v in V.items() if k != "black" and "blue" not in v}
+META = P.get("variant_meta", {})
+PALETTES = {k: v for k, v in V.items() if "blue" in v and k not in META}
+IRS = {k: v for k, v in V.items() if META.get(k, {}).get("role_set") == "irblack"}
+if TINTED:
+    out += ["## Tinted variants (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)", "",
+            "Each one tints the background layers with a single hue and swaps the UI accent (`teal`, plus "
+            "`bright_cyan` for hovers) for a color that matches it. `fg_3` (comments) is tinted too and kept at "
+            "3.2:1 or more against `bg`. Syntax colors and roles are the same as the default theme.", "",
+            "| Variant | `bg` | `bg_1` | `bg_4` (selection) | Accent | Comments | Contrast of comments |",
+            "|---|---|---|---|---|---|---|"]
+    for name, o in TINTED.items():
+        out.append(f"| {name.capitalize()} | `{o['bg']}` | `{o['bg_1']}` | `{o['bg_4']}` | `{o.get('teal', C['teal'])}` "
+                   f"| `{o.get('fg_3', C['fg_3'])}` | {contrast(o.get('fg_3', C['fg_3']), o['bg']):.1f}:1 |")
+    out.append("")
+
+if PALETTES:
+    out += ["## Black palettes (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)", "",
+            "Pure black (`#000000`) or near-black backgrounds, each with its own syntax palette. The roles stay the "
+            "same as the default theme (keywords use `cyan`, functions `blue`, types `yellow`, strings `green`, and "
+            "so on); only the color behind each name changes. Every syntax color has 6:1 or more against `bg`, and "
+            "comments 3.3:1 or more.", "",
+            "| Variant | `bg` | Accent | keyword | function | storage | property | type | string | number | constant | Comments |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for name, o in PALETTES.items():
+        cells = " | ".join(f"`{o[k]}`" for k in ("cyan", "blue", "purple", "red", "yellow", "green", "orange", "pink"))
+        out.append(f"| {name.capitalize()} | `{o['bg']}` | `{o['teal']}` | {cells} | "
+                   f"`{o['fg_3']}` ({contrast(o['fg_3'], o['bg']):.1f}:1) |")
+    out.append("")
+
+if IRS:
+    out += ["## IR family (VS Code: Nanquim IR <Name> · Neovim: nanquim-ir-<name>)", "",
+            "Inspired by the vim colorscheme IR Black: pure black background, cream text (`#F6F3E8`), gray comments "
+            "and **no italics anywhere**. Each variant keeps IR Black's lightness and saturation for every role and "
+            "rotates the hues (in OKLCH), so the balance stays the same and only the colors change. Strings are kept "
+            "vivid, as in the original. Terminal and state colors (errors, git) are IR Black's own in all of them.", "",
+            "These variants also change which color each role uses (`role_sets.irblack` in palette.json):", "",
+            "| Role | Palette key | | Role | Palette key |", "|---|---|---|---|---|",
+            "| keyword, storage, tag | `ir_keyword` | | if/return/for | `ir_statement` |",
+            "| function | `ir_func` | | type, module | `ir_type` |",
+            "| property, self, attribute | `ir_ident` | | string | `ir_string` |",
+            "| number | `ir_number` | | constant, boolean | `ir_const` |",
+            "| decorator, regex | `ir_special` | | escape | `ir_delim` |", "",
+            "| Variant | keyword | statement | function | type | property | string | number | constant |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for name, o in IRS.items():
+        cells = " | ".join(f"`{o[k]}`" for k in ("ir_keyword", "ir_statement", "ir_func", "ir_type", "ir_ident",
+                                                   "ir_string", "ir_number", "ir_const"))
+        out.append(f"| {META[name].get('label', name)} | {cells} |")
+    out.append("")
+
 for target in sys.argv[1:]:
     Path(target).write_text("\n".join(out))
 print("OK", sys.argv[1:])

@@ -1,19 +1,36 @@
 #!/usr/bin/env python3
 """Build the Neovim palette (lua/nanquim/palette.lua) and the terminal extras from palette.json.
 
-Usage: python3 build_nvim.py <nanquim.nvim-folder>
+Usage: python3 build_nvim.py <nanquim.nvim-folder> [--only <variant>[,<variant>...]]
 Writes <folder>/lua/nanquim/palette.lua and <folder>/extras/* (default and every variant).
+With --only, palette.lua keeps just the listed variants and extras are written only for them
+(use "default" for the base Nanquim palette). Run with --list to print the variant names.
 """
 import json
 import sys
 from pathlib import Path
 
 SRC = Path(__file__).parent
-if len(sys.argv) != 2:
-    sys.exit("Usage: python3 build_nvim.py <nanquim.nvim-folder>")
-OUT = Path(sys.argv[1])
-
 P = json.loads((SRC / "palette.json").read_text())
+if sys.argv[1:] == ["--list"]:
+    print("\n".join(["default"] + list(P.get("variants", {}))))
+    sys.exit()
+args = sys.argv[1:]
+ONLY = None
+if "--only" in args:
+    i = args.index("--only")
+    if i + 1 >= len(args):
+        sys.exit("--only needs a variant name (see --list)")
+    ONLY = [v.strip().lower() for v in args[i + 1].split(",") if v.strip()]
+    del args[i:i + 2]
+    unknown = [v for v in ONLY if v != "default" and v not in P.get("variants", {})]
+    if unknown:
+        sys.exit(f"Unknown variant(s): {', '.join(unknown)}. Run with --list to see the names.")
+    P["variants"] = {k: v for k, v in P.get("variants", {}).items() if k in ONLY}
+if len(args) != 1:
+    sys.exit("Usage: python3 build_nvim.py <nanquim.nvim-folder> [--only <variant>[,<variant>...]]")
+OUT = Path(args[0])
+
 C, R = P["colors"], P["roles"]
 
 LUA_RESERVED = {"and", "break", "do", "else", "elseif", "end", "false", "for", "function", "goto", "if", "in",
@@ -22,7 +39,7 @@ LUA_RESERVED = {"and", "break", "do", "else", "elseif", "end", "false", "for", "
 
 def key(k):
     """Lua table key; reserved words (e.g. `function`) must be written as ["function"]."""
-    return f'["{k}"]' if k in LUA_RESERVED else k
+    return f'["{k}"]' if k in LUA_RESERVED or not k.replace("_", "a").isalnum() else k
 
 
 # ---------------------------------------------------------------- palette.lua
@@ -45,11 +62,27 @@ for group in ("diagnostic", "git", "ui"):
     for k, v in R[group].items():
         lines.append(f'    {k} = "{v}",')
     lines.append("  },")
-lines += ["}", "", "-- Variants: override only the background layers. Accents and roles stay the same.", "M.variants = {"]
+lines += ["}", "", "-- Variants: override the background layers (and, for tinted variants, the accent and comment color). Roles stay the same.", "M.variants = {"]
 for vname, over in P.get("variants", {}).items():
-    lines.append(f"  {vname} = {{")
+    lines.append(f"  {key(vname)} = {{")
     for k, v in over.items():
         lines.append(f'    {k} = "{v}",')
+    lines.append("  },")
+lines += ["}", ""]
+
+# Variants that also change roles (e.g. the IR family): which role points to which color, and whether italics are off.
+META = {k: m for k, m in P.get("variant_meta", {}).items() if k in P.get("variants", {})}
+lines += ["-- Per-variant role overrides and options. A variant listed here uses these syntax roles instead of",
+          "-- M.roles.syntax, and `plain = true` means no italics anywhere.", "M.variant_meta = {"]
+for vname, m in META.items():
+    lines.append(f"  {key(vname)} = {{")
+    lines.append(f'    label = "{m.get("label", vname.capitalize())}",')
+    lines.append(f"    plain = {'true' if m.get('plain') else 'false'},")
+    if "role_set" in m:
+        lines.append("    syntax = {")
+        for r, (col, style) in P["role_sets"][m["role_set"]]["syntax"].items():
+            lines.append(f'      {key(r)} = {{ color = "{col}", style = "{style}" }},')
+        lines.append("    },")
     lines.append("  },")
 lines += ["}", "", "return M", ""]
 
@@ -128,7 +161,8 @@ def extras(C, suffix=""):
     target("windows-terminal", ".json").write_text(json.dumps(win, indent=2) + "\n")
 
 
-extras(C)
+if ONLY is None or "default" in ONLY:
+    extras(C)
 for vname, over in P.get("variants", {}).items():
     extras({**C, **over}, vname)
 
