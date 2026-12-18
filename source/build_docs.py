@@ -125,7 +125,8 @@ if "black" in V:
     out += ["", "In Black, `bg_dim` is *lighter* than the background: with `dim_inactive = true`, "
             "unfocused windows turn charcoal (`#0A0A0A`) while the focused one stays black.", ""]
 
-TINTED = {k: v for k, v in V.items() if k != "black"}
+TINTED = {k: v for k, v in V.items() if k != "black" and "blue" not in v}
+PALETTES = {k: v for k, v in V.items() if "blue" in v}
 if TINTED:
     out += ["## Tinted variants (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)", "",
             "Each one tints the background layers with a single hue and swaps the UI accent (`teal`, plus "
@@ -136,6 +137,20 @@ if TINTED:
     for name, o in TINTED.items():
         out.append(f"| {name.capitalize()} | `{o['bg']}` | `{o['bg_1']}` | `{o['bg_4']}` | `{o.get('teal', C['teal'])}` "
                    f"| `{o.get('fg_3', C['fg_3'])}` | {contrast(o.get('fg_3', C['fg_3']), o['bg']):.1f}:1 |")
+    out.append("")
+
+if PALETTES:
+    out += ["## Black palettes (VS Code: Nanquim <Name> · Neovim: nanquim-<name>)", "",
+            "Pure black (`#000000`) or near-black backgrounds, each with its own syntax palette. The roles stay the "
+            "same as the default theme (keywords use `cyan`, functions `blue`, types `yellow`, strings `green`, and "
+            "so on); only the color behind each name changes. Every syntax color has 6:1 or more against `bg`, and "
+            "comments 3.3:1 or more.", "",
+            "| Variant | `bg` | Accent | keyword | function | storage | property | type | string | number | constant | Comments |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for name, o in PALETTES.items():
+        cells = " | ".join(f"`{o[k]}`" for k in ("cyan", "blue", "purple", "red", "yellow", "green", "orange", "pink"))
+        out.append(f"| {name.capitalize()} | `{o['bg']}` | `{o['teal']}` | {cells} | "
+                   f"`{o['fg_3']}` ({contrast(o['fg_3'], o['bg']):.1f}:1) |")
     out.append("")
 
 for target in sys.argv[1:]:

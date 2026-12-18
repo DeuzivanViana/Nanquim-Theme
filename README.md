@@ -23,7 +23,24 @@ the same in both editors.
 | **Nanquim Slate** | lighter blue-gray, steel accent (softer contrast) |
 | **Nanquim Graphite** | lighter neutral gray, sea-green accent (softer contrast) |
 
-All share the same syntax colors. Black only changes the backgrounds; the tinted variants also change the UI
+**Black palettes**: black or near-black backgrounds, each with its own syntax colors.
+
+| Theme | Background | Mood |
+|---|---|---|
+| **Nanquim Onyx** | pure black | muted, low-saturation pastels |
+| **Nanquim Aurora** | pure black | northern lights: aqua, mint, violet |
+| **Nanquim Glacier** | pure black | icy blues and frost |
+| **Nanquim Jade** | pure black | jade greens and gold |
+| **Nanquim Amethyst** | pure black | violets and orchid |
+| **Nanquim Sumi** | near black `#090908` | Japanese ink: indigo, vermilion, ochre |
+| **Nanquim Sakura** | near black `#0A0809` | cherry blossom pinks and leaf green |
+| **Nanquim Ember** | near black `#0A0908` | warm embers: copper, amber |
+| **Nanquim Velvet** | near black `#0B0708` | wine and gold |
+| **Nanquim Coral** | near black `#080A0A` | tropical teal and coral |
+
+![Black palettes in VS Code](preview-black-palettes.png)
+
+The first twelve share the same syntax colors. Black only changes the backgrounds; the tinted variants also change the UI
 accent and the comment color to match their hue. See `PALETTE.md` for the exact values.
 
 ![All Nanquim variants](preview-variants.png)
@@ -33,7 +50,7 @@ accent and the comment color to match their hue. See `PALETTE.md` for the exact 
 **From the .vsix (easiest)**
 
 ```bash
-code --install-extension nanquim-theme-1.3.0.vsix
+code --install-extension nanquim-theme-1.4.0.vsix
 ```
 
 Or in VS Code: `Extensions` → `...` → **Install from VSIX...**

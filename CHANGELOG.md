@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Ten black-background palettes with their own syntax colors: **Onyx**, **Aurora**, **Glacier**, **Jade** and
+  **Amethyst** (pure black), and **Sumi**, **Sakura**, **Ember**, **Velvet** and **Coral** (near black).
+
 ## 1.3.0
 
 - Ten new dark variants: **Midnight**, **Ocean**, **Forest**, **Moss**, **Mocha**, **Rose**, **Plum**, **Dusk**,
